@@ -7,12 +7,12 @@ import {
   Text,
   View,
 } from "react-native";
-import { productsController } from "../controllers/products_controller";
+import { useProductsController } from "../controllers/products_controller";
 import { StateStatus } from "@/_core/state_status";
 
 export default function ShopScreen() {
   const { productsRepository } = useDependencies();
-  const { status, products, load } = productsController(productsRepository);
+  const { status, products, load } = useProductsController(productsRepository);
 
   return (
     <View style={styles.screen}>

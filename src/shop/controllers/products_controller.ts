@@ -8,7 +8,15 @@ type ProductsState = {
   products: Product[];
 };
 
-export function productsController(productsRepository: IProductsRepository) {
+/**
+ * Loads the products and keeps the screen's state.
+ *
+ * Hook: a function starting with "use" (the name is required).
+ * useState: a value that redraws the screen when it changes.
+ * useCallback: keeps `load` the same between redraws.
+ * useEffect: calls `load` when the screen first appears.
+ */
+export function useProductsController(productsRepository: IProductsRepository) {
   const [state, setState] = useState<ProductsState>({
     status: StateStatus.processing,
     products: [],
@@ -22,7 +30,7 @@ export function productsController(productsRepository: IProductsRepository) {
     } catch {
       setState((old) => ({ ...old, status: StateStatus.error }));
     }
-  }, [productsController]);
+  }, [productsRepository]);
 
   // run load() when the screen first appears
   useEffect(() => {
