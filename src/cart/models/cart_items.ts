@@ -30,6 +30,22 @@ export class CartItem {
   public qty: number;
   public discount?: Discount;
 
+  copyWith({
+    id,
+    product,
+    price,
+    qty,
+    discount,
+  }: Partial<CartItemParams> = {}): CartItem {
+    return new CartItem({
+      id: id ?? this.id,
+      product: product ?? this.product,
+      price: price ?? this.price,
+      qty: qty ?? this.qty,
+      discount: discount ?? this.discount,
+    });
+  }
+
   total(): number {
     return this.price * this.qty;
   }

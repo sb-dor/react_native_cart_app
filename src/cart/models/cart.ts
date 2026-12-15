@@ -27,6 +27,26 @@ export class Cart {
     this.cartItems.push(new CartItem({ product: product }));
   }
 
+  increment(cartItem: CartItem) {
+    const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
+    if (index === -1) return;
+
+    const item = this.cartItems[index];
+    this.cartItems[index] = item.copyWith({ qty: item.qty + 1 });
+  }
+
+  decrement(cartItem: CartItem) {
+    const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
+    if (index === -1) return;
+
+    const item = this.cartItems[index];
+    if (item.qty > 1) {
+      this.cartItems[index] = item.copyWith({ qty: item.qty - 1 });
+    } else {
+      this.cartItems.splice(index, 1); // going below 1 removes the line
+    }
+  }
+
   remove(cartItem: CartItem) {
     const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
     if (index !== -1) {
