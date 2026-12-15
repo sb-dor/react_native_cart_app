@@ -1,9 +1,3 @@
-import { Text, View } from 'react-native';
+import CartScreen from "@/cart/components/cart_component";
 
-export default function CartScreen() {
-  return (
-    <View>
-      <Text>This is the cart</Text>
-    </View>
-  );
-}
+export default CartScreen

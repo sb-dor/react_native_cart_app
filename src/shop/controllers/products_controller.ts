@@ -4,7 +4,11 @@ import { StateStatus } from "@/_core/state_status";
 import { Product } from "../models/product";
 
 type ProductsState = {
-  status: StateStatus.processing | StateStatus.error | StateStatus.successfull;
+  status:
+    | StateStatus.idle
+    | StateStatus.processing
+    | StateStatus.error
+    | StateStatus.successfull;
   products: Product[];
 };
 
@@ -18,12 +22,15 @@ type ProductsState = {
  */
 export function useProductsController(productsRepository: IProductsRepository) {
   const [state, setState] = useState<ProductsState>({
-    status: StateStatus.processing,
+    status: StateStatus.idle,
     products: [],
   });
 
   const load = useCallback(async () => {
+    if (state.status == StateStatus.processing) return;
+
     setState((old) => ({ ...old, status: StateStatus.processing }));
+
     try {
       const products = await productsRepository.products();
       setState({ status: StateStatus.successfull, products });

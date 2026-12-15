@@ -9,10 +9,13 @@ import {
 } from "react-native";
 import { useProductsController } from "../controllers/products_controller";
 import { StateStatus } from "@/_core/state_status";
+import { useCartController } from "@/cart/controllers/cart_controller";
+import { useCart } from "@/cart/components/cart_scope";
 
 export default function ShopScreen() {
   const { productsRepository } = useDependencies();
   const { status, products, load } = useProductsController(productsRepository);
+  const {cart, add, remove} = useCart()
 
   return (
     <View style={styles.screen}>
@@ -25,12 +28,15 @@ export default function ShopScreen() {
 
       {products.map((product) => (
         <View style={styles.card} key={product.id}>
-          <Text style={styles.name}>{product.name}</Text>
-          <Text style={styles.price}>{product.price}</Text>
+          <View style={styles.textColumn}>
+            <Text style={styles.name}>{product.name}</Text>
+            <Text style={styles.price}>{product.price}$</Text>
+          </View>
+           <Button title="Add" onPress={() => add(product)} />
         </View>
       ))}
 
-      <Button title="Go to cart" onPress={() => router.push("/cart")} />
+      <Button title={`Go To Cart: ${cart.cartItems.length}`} onPress={() => router.push("/cart")} />
     </View>
   );
 }
@@ -51,6 +57,11 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     padding: 16,
     borderRadius: 12,
+  },
+   textColumn: {
+    flexDirection: 'column', // Default in React Native, shown here for clarity
+    justifyContent: 'space-between',
+    alignSelf: 'stretch', // Makes the column stretch to the full height of the card
   },
   name: {
     fontSize: 18,
