@@ -1,3 +1,4 @@
+import { CartRepositoryImpl, ICartRepository } from "@/cart/data/cart_repository";
 import {
   IProductsRepository,
   ProductRepositoryImpl,
@@ -6,10 +7,12 @@ import { createContext, ReactNode, useContext } from "react";
 
 type Dependencies = {
   productsRepository: IProductsRepository;
+  cartRepository: ICartRepository,
 };
 
 const dependencies: Dependencies = {
   productsRepository: new ProductRepositoryImpl(),
+  cartRepository: new CartRepositoryImpl()
 };
 
 const DependenciesContext = createContext<Dependencies | null>(null);

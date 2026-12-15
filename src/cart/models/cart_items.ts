@@ -1,4 +1,4 @@
-import { Discount } from "@/shop/data/discount";
+import { Discount } from "@/cart/models/discount";
 import { Product } from "@/shop/models/product";
 
 interface CartItemParams {

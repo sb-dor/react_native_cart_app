@@ -12,7 +12,7 @@ export default function CartScreen() {
       </Text>
 
       {cart.cartItems.map((cartItem) => (
-        <View style={styles.card}>
+        <View style={styles.card} key={cartItem.id}>
           <Text>{cartItem.product.name}</Text>
           <View style={styles.buttonsStyles}>
             <Button title={"-"} onPress={() => decrement(cartItem)}></Button>

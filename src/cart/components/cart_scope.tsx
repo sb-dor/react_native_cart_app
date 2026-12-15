@@ -7,9 +7,8 @@ type CartContextValue = ReturnType<typeof useCartController>;
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartScope({ children }: { children: ReactNode }) {
-  //   if you need dependencies
-  //   const dependencies = useDependencies();
-  const controller = useCartController();
+  const dependencies = useDependencies();
+  const controller = useCartController(dependencies.cartRepository);
   return <CartContext value={controller}>{children}</CartContext>;
 }
 

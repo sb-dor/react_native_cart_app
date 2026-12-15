@@ -1,3 +1,4 @@
+import { dataSource } from "@/_core/database/database";
 import { DependenciesScope } from "@/_core/dependencies";
 import { CartScope } from "@/cart/components/cart_scope";
 import { Stack } from "expo-router";

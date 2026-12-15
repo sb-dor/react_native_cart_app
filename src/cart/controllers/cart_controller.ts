@@ -1,42 +1,62 @@
 import { Product } from "@/shop/models/product";
-import { useCallback, useState } from "react";
-import { Cart } from "../models/cart";
+import { useCallback, useEffect, useState } from "react";
 import { CartItem } from "../models/cart_items";
+import { Cart } from "../models/cart_model";
+import { ICartRepository } from "../data/cart_repository";
 
-export function useCartController() {
+export function useCartController(cartRepository: ICartRepository) {
   const [cart, setState] = useState<Cart>(() => new Cart({ cartItems: [] }));
 
-  const add = useCallback((product: Product) => {
-    setState((old) => {
-      const cart = old.copyWith();
-      cart.addProduct(product);
-      return cart;
-    });
-  }, []);
+  const load = useCallback(async () => {
+    const localCart = await cartRepository.cart();
+    if (localCart != null) {
+      setState(localCart);
+    }
+  }, [cartRepository]);
 
-  const remove = useCallback((cartItem: CartItem) => {
-    setState((old) => {
-      const cart = old.copyWith();
-      cart.remove(cartItem);
-      return cart;
-    });
-  }, []);
+  const add = useCallback(
+    async (product: Product) => {
+      const next = cart.copyWith();
+      next.addProduct(product);
+      setState(next);
+      await cartRepository.saveCart(next);
+    },
+    [cart, cartRepository],
+  );
 
-  const increment = useCallback((cartItem: CartItem) => {
-    setState((old) => {
-      const cart = old.copyWith();
-      cart.increment(cartItem);
-      return cart;
-    });
-  }, []);
+  const remove = useCallback(
+    async (cartItem: CartItem) => {
+      const next = cart.copyWith();
+      next.remove(cartItem);
+      setState(next);
+      await cartRepository.saveCart(next);
+    },
+    [cart, cartRepository],
+  );
 
-  const decrement = useCallback((cartItem: CartItem) => {
-    setState((old) => {
-      const cart = old.copyWith();
-      cart.decrement(cartItem);
-      return cart;
-    });
-  }, []);
+  const increment = useCallback(
+    async (cartItem: CartItem) => {
+      const next = cart.copyWith();
+      next.increment(cartItem);
+      setState(next);
+      await cartRepository.saveCart(next);
+    },
+    [cart, cartRepository],
+  );
+
+  const decrement = useCallback(
+    async (cartItem: CartItem) => {
+      const next = cart.copyWith();
+      next.decrement(cartItem);
+      setState(next);
+      await cartRepository.saveCart(next);
+    },
+    [cart, cartRepository],
+  );
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return { cart, add, remove, increment, decrement };
 }
