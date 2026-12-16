@@ -12,11 +12,7 @@ import { openDatabase } from "./database/database";
 import { Dependencies } from "./dependencies";
 
 // Opens the database, builds Dependencies, and only then shows the app.
-export function DependenciesScopeComponent({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export function DependenciesScope({ children }: { children: ReactNode }) {
   const [dependencies, setDependencies] = useState<Dependencies | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,15 +56,15 @@ export function DependenciesScopeComponent({
   }
 
   return (
-    <DependenciesScope dependencies={dependencies}>
+    <_$DependenciesScope dependencies={dependencies}>
       {children}
-    </DependenciesScope>
+    </_$DependenciesScope>
   );
 }
 
 const DependenciesContext = createContext<Dependencies | null>(null);
 
-function DependenciesScope({
+function _$DependenciesScope({
   dependencies,
   children,
 }: {
