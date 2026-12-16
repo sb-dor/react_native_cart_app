@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext } from "react";
 import { useCartController } from "../controllers/cart_controller";
-import { useDependencies } from "@/_core/dependencies";
+import { useDependencies } from "@/_core/dependencies_scope";
 
 type CartContextValue = ReturnType<typeof useCartController>;
 

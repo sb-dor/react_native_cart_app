@@ -5,6 +5,7 @@ import { CartItemTable } from "@/_core/database/tables/cart_item_table";
 import { CartItem } from "../models/cart_items";
 import { Product } from "@/shop/models/product";
 import { PercentageDiscount } from "../models/discount";
+import { DataSource } from "typeorm";
 
 export interface ICartRepository {
   cart(): Promise<Cart | null>;
@@ -13,11 +14,15 @@ export interface ICartRepository {
 }
 
 export class CartRepositoryImpl implements ICartRepository {
-  async cart(): Promise<Cart | null> {
-    const db = await openDatabase();
+  constructor({ db }: { db: DataSource }) {
+    this.db = db;
+  }
 
-    const cartRepo = db.getRepository(CartTable);
-    const cartItemsRepo = db.getRepository(CartItemTable);
+  private db: DataSource;
+
+  async cart(): Promise<Cart | null> {
+    const cartRepo = this.db.getRepository(CartTable);
+    const cartItemsRepo = this.db.getRepository(CartItemTable);
 
     const carts = await cartRepo.find();
     const cartItems = await cartItemsRepo.find();
@@ -47,9 +52,7 @@ export class CartRepositoryImpl implements ICartRepository {
   }
 
   async saveCart(cart: Cart): Promise<boolean> {
-    const db = await openDatabase();
-
-    return db.transaction(async (manager) => {
+    return this.db.transaction(async (manager) => {
       const cartRepo = manager.getRepository(CartTable);
       const cartItemsRepo = manager.getRepository(CartItemTable);
 

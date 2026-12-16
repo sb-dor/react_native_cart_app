@@ -1,4 +1,3 @@
-import { useDependencies } from "@/_core/dependencies";
 import { router } from "expo-router";
 import {
   ActivityIndicator,
@@ -11,6 +10,7 @@ import { useProductsController } from "../controllers/products_controller";
 import { StateStatus } from "@/_core/state_status";
 import { useCartController } from "@/cart/controllers/cart_controller";
 import { useCart } from "@/cart/components/cart_scope";
+import { useDependencies } from "@/_core/dependencies_scope";
 
 export default function ShopScreen() {
   const { productsRepository } = useDependencies();

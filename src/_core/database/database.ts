@@ -8,6 +8,7 @@ export const dataSource = new DataSource({
   driver: SQLite,
   database: "cart.db",
   entities: [CartTable, CartItemTable],
+  synchronize: __DEV__,
   logging: __DEV__,
 });
 
