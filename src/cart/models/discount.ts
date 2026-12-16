@@ -1,9 +1,11 @@
+// Anything that can give a discount.
 export interface Discount {
   value: number;
 
   discount(): number;
 }
 
+// A discount given as a percentage.
 export class PercentageDiscount implements Discount {
   constructor(public value: number) {}
 
@@ -12,6 +14,7 @@ export class PercentageDiscount implements Discount {
   }
 }
 
+// A discount given as a fixed amount.
 export class AmountDiscount implements Discount {
   constructor(public value: number) {}
 

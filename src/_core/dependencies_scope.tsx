@@ -62,8 +62,10 @@ export function DependenciesScope({ children }: { children: ReactNode }) {
   );
 }
 
+// The "shelf" where Dependencies are stored for all components below.
 const DependenciesContext = createContext<Dependencies | null>(null);
 
+// Puts the ready dependencies on the shelf for its children.
 function _$DependenciesScope({
   dependencies,
   children,
@@ -76,6 +78,7 @@ function _$DependenciesScope({
   );
 }
 
+// Reads the dependencies from any component below DependenciesScope.
 export function useDependencies() {
   const value = useContext(DependenciesContext);
   if (value == null) throw new Error("Dependencies were not found");

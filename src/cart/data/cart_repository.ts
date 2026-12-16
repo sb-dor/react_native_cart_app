@@ -7,12 +7,14 @@ import { Product } from "@/shop/models/product";
 import { PercentageDiscount } from "../models/discount";
 import { DataSource } from "typeorm";
 
+// What the app can do with the saved cart (the implementation behind it can change).
 export interface ICartRepository {
   cart(): Promise<Cart | null>;
 
   saveCart(cart: Cart): Promise<boolean>;
 }
 
+// The class that really talks to the database through TypeORM.
 export class CartRepositoryImpl implements ICartRepository {
   constructor({ db }: { db: DataSource }) {
     this.db = db;
@@ -20,6 +22,7 @@ export class CartRepositoryImpl implements ICartRepository {
 
   private db: DataSource;
 
+  // Reads the saved cart and its items; returns null if nothing is saved yet.
   async cart(): Promise<Cart | null> {
     const cartRepo = this.db.getRepository(CartTable);
     const cartItemsRepo = this.db.getRepository(CartItemTable);
@@ -51,6 +54,7 @@ export class CartRepositoryImpl implements ICartRepository {
     });
   }
 
+  // Replaces the saved cart with this one, all or nothing (one transaction).
   async saveCart(cart: Cart): Promise<boolean> {
     return this.db.transaction(async (manager) => {
       const cartRepo = manager.getRepository(CartTable);

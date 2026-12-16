@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryColumn } from "typeorm";
 
+// Table "cart": the cart itself; it only holds the cart-level discount.
 @Entity("cart")
 export class CartTable {
   @PrimaryColumn("integer")

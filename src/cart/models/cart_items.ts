@@ -1,6 +1,7 @@
 import { Discount } from "@/cart/models/discount";
 import { Product } from "@/shop/models/product";
 
+// Options to create a CartItem; only the product is required.
 interface CartItemParams {
   id?: number;
   product: Product;
@@ -9,6 +10,7 @@ interface CartItemParams {
   discount?: Discount;
 }
 
+// One line in the cart: a product with its price, quantity and discount.
 export class CartItem {
   constructor({
     id = Date.now(),
@@ -30,6 +32,7 @@ export class CartItem {
   public qty: number;
   public discount?: Discount;
 
+  // Makes a new CartItem with only the given fields changed.
   copyWith({
     id,
     product,
@@ -46,10 +49,12 @@ export class CartItem {
     });
   }
 
+  // Price x quantity.
   total(): number {
     return this.price * this.qty;
   }
 
+  // The discount of this line (undefined if it has none).
   discountValue(): number | undefined | null {
     return this.discount?.discount();
   }

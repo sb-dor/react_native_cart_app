@@ -12,6 +12,7 @@ import { useCartController } from "@/cart/controllers/cart_controller";
 import { useCart } from "@/cart/components/cart_scope";
 import { useDependencies } from "@/_core/dependencies_scope";
 
+// Shop screen: loads and lists the products, each with an Add button, plus Go To Cart.
 export default function ShopScreen() {
   const { productsRepository } = useDependencies();
   const { status, products, load } = useProductsController(productsRepository);

@@ -1,5 +1,6 @@
 import { Column, Entity, PrimaryColumn } from "typeorm";
 
+// Table "cart_items": one row for each product line in the cart.
 @Entity("cart_items")
 export class CartItemTable {
   @PrimaryColumn("integer")

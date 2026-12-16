@@ -10,6 +10,7 @@ import { createContext, ReactNode, useContext } from "react";
 import { DataSource } from "typeorm";
 import { openDatabase } from "./database/database";
 
+// Everything the app needs, created once: the database and the repositories.
 export class Dependencies {
   constructor({
     db,

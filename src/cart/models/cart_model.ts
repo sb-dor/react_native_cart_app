@@ -7,6 +7,7 @@ interface CartParams {
   discount?: Discount;
 }
 
+// The cart: its item lines plus an optional cart-level discount.
 export class Cart {
   constructor({ cartItems = [], discount }: CartParams) {
     this.cartItems = cartItems;
@@ -16,6 +17,7 @@ export class Cart {
   public cartItems: CartItem[];
   public discount?: Discount;
 
+  // Makes a new Cart with a copied item list, so the old cart stays unchanged.
   copyWith({ cartItems, discount }: Partial<CartParams> = {}): Cart {
     return new Cart({
       cartItems: cartItems ?? [...this.cartItems],
@@ -23,10 +25,12 @@ export class Cart {
     });
   }
 
+  // Adds a new line for this product.
   addProduct(product: Product) {
     this.cartItems.push(new CartItem({ product: product }));
   }
 
+  // Quantity + 1 for this line.
   increment(cartItem: CartItem) {
     const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
     if (index === -1) return;
@@ -35,6 +39,7 @@ export class Cart {
     this.cartItems[index] = item.copyWith({ qty: item.qty + 1 });
   }
 
+  // Quantity - 1 for this line; removes the line at 0.
   decrement(cartItem: CartItem) {
     const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
     if (index === -1) return;
@@ -47,6 +52,7 @@ export class Cart {
     }
   }
 
+  // Deletes the whole line.
   remove(cartItem: CartItem) {
     const index = this.cartItems.findIndex((item) => item.id === cartItem.id);
     if (index !== -1) {
@@ -54,14 +60,17 @@ export class Cart {
     }
   }
 
+  // Sum of all line totals.
   total(): number {
     return this.cartItems.reduce((acc, item) => acc + item.total(), 0);
   }
 
+  // Total number of items in the cart.
   totalQty(): number {
     return this.cartItems.reduce((acc, item) => acc + item.qty, 0);
   }
 
+  // Sum of all line discounts.
   totalDiscount(): number {
     return this.cartItems.reduce(
       (acc, item) => acc + (item.discountValue() ?? 0.0),

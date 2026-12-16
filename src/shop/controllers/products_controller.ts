@@ -3,6 +3,7 @@ import { IProductsRepository } from "../data/products_repository";
 import { StateStatus } from "@/_core/state_status";
 import { Product } from "../models/product";
 
+// What the products screen needs: the loading status and the list of products.
 type ProductsState = {
   status:
     | StateStatus.idle
@@ -26,6 +27,7 @@ export function useProductsController(productsRepository: IProductsRepository) {
     products: [],
   });
 
+  // Loads the products from the repository and updates the status.
   const load = useCallback(async () => {
     if (state.status == StateStatus.processing) return;
 

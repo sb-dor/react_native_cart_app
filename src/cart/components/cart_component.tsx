@@ -2,6 +2,7 @@ import { Text, View, StyleSheet, Button } from "react-native";
 import { useCartController } from "../controllers/cart_controller";
 import { useCart } from "./cart_scope";
 
+// Cart screen: lists the cart items, each with - and + buttons.
 export default function CartScreen() {
   const { cart, increment, decrement } = useCart();
 
