@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import {
   ActivityIndicator,
   Button,
+  FlatList,
   StyleSheet,
   Text,
   View,
@@ -11,6 +12,7 @@ import { StateStatus } from "@/_core/state_status";
 import { useCartController } from "@/cart/controllers/cart_controller";
 import { useCart } from "@/cart/components/cart_scope";
 import { useDependencies } from "@/_core/dependencies_scope";
+import ProductComponent from "./product_component";
 
 // Shop screen: loads and lists the products, each with an Add button, plus Go To Cart.
 export default function ShopScreen() {
@@ -27,7 +29,7 @@ export default function ShopScreen() {
         <Button title="Try again" onPress={load} />
       )}
 
-      {products.map((product) => (
+      {/* {products.map((product) => (
         <View style={styles.card} key={product.id}>
           <View style={styles.textColumn}>
             <Text style={styles.name}>{product.name}</Text>
@@ -35,7 +37,15 @@ export default function ShopScreen() {
           </View>
           <Button title="Add" onPress={() => add(product)} />
         </View>
-      ))}
+      ))} */}
+
+      <FlatList
+        data={products}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <ProductComponent product={item} onAdd={add}></ProductComponent>
+        )}
+      />
 
       <Button
         title={`Go To Cart: ${cart.cartItems.length}`}
