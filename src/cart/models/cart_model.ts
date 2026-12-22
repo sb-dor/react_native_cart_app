@@ -1,5 +1,5 @@
 import { Discount } from "@/cart/models/discount";
-import { Product } from "@/shop/models/product";
+import { Product } from "@/products/models/product";
 import { CartItem } from "./cart_items";
 
 interface CartParams {

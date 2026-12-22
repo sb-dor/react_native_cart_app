@@ -1,8 +1,8 @@
-import { Product } from "@/shop/models/product";
+import { Product } from "@/products/models/product";
 import { useCallback, useEffect, useState } from "react";
+import { ICartRepository } from "../data/cart_repository";
 import { CartItem } from "../models/cart_items";
 import { Cart } from "../models/cart_model";
-import { ICartRepository } from "../data/cart_repository";
 
 // Holds the cart state and saves the cart to the database after every change.
 export function useCartController(cartRepository: ICartRepository) {

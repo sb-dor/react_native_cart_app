@@ -1,5 +1,5 @@
-import { View, Text, Button, StyleSheet } from "react-native";
-import { Product } from "../models/product";
+import { Button, StyleSheet, Text, View } from "react-native";
+import { Product } from "../../products/models/product";
 
 type ProductComponentProps = {
   product: Product;

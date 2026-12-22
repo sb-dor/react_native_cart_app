@@ -1,6 +1,6 @@
+import { StateStatus } from "@/_core/state_status";
 import { useCallback, useEffect, useState } from "react";
 import { IProductsRepository } from "../data/products_repository";
-import { StateStatus } from "@/_core/state_status";
 import { Product } from "../models/product";
 
 // What the products screen needs: the loading status and the list of products.

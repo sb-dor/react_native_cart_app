@@ -1,11 +1,10 @@
-import { dataSource, openDatabase } from "@/_core/database/database";
-import { Cart } from "../models/cart_model";
-import { CartTable } from "@/_core/database/tables/cart_table";
 import { CartItemTable } from "@/_core/database/tables/cart_item_table";
-import { CartItem } from "../models/cart_items";
-import { Product } from "@/shop/models/product";
-import { PercentageDiscount } from "../models/discount";
+import { CartTable } from "@/_core/database/tables/cart_table";
+import { Product } from "@/products/models/product";
 import { DataSource } from "typeorm";
+import { CartItem } from "../models/cart_items";
+import { Cart } from "../models/cart_model";
+import { PercentageDiscount } from "../models/discount";
 
 // What the app can do with the saved cart (the implementation behind it can change).
 export interface ICartRepository {

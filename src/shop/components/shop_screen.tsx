@@ -1,17 +1,16 @@
+import { useDependencies } from "@/_core/dependencies_scope";
+import { StateStatus } from "@/_core/state_status";
+import { useCart } from "@/cart/components/cart_scope";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  Button,
-  FlatList,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Button,
+    FlatList,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
-import { useProductsController } from "../controllers/products_controller";
-import { StateStatus } from "@/_core/state_status";
-import { useCartController } from "@/cart/controllers/cart_controller";
-import { useCart } from "@/cart/components/cart_scope";
-import { useDependencies } from "@/_core/dependencies_scope";
+import { useProductsController } from "../../products/controller/products_controller";
 import ProductComponent from "./product_component";
 
 // Shop screen: loads and lists the products, each with an Add button, plus Go To Cart.
